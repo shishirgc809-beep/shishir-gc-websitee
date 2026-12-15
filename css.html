@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Shishir GC — learning web development through practical examples in full-stack development, HTML, CSS, Bootstrap and JavaScript."><meta name="theme-color" content="#080b16"><title>CSS | Shishir GC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/css/style.css"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script><script src="assets/js/main.js" defer></script></head><body id="top"><header class="site-header"><nav class="nav-wrap" aria-label="Main navigation">
+<a class="brand" href="index.html"><span class="brand-mark">S<span>.</span></span><span>SHISHIR<span class="brand-muted">GC</span></span></a>
+<button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-menu"><span></span><span></span><span></span></button>
+<div class="nav-links" id="primary-menu">
+<a class="nav-link" href="index.html">Home</a><a class="nav-link" href="index.html#fullstack">Full Stack</a><a class="nav-link" href="index.html#html">HTML</a><a class="nav-link" href="index.html#css">CSS</a><a class="nav-link" href="index.html#bootstrap">Bootstrap</a><a class="nav-link" href="index.html#javascript">JavaScript</a>
+<a class="nav-cta" href="index.html#feedback">Give Feedback <span>↗</span></a></div></nav></header><main><section class="topic-section" id="css">
+<div class="section-shell">
+<div class="section-heading"><p class="eyebrow">03 / STYLE AND LAYOUT</p><h2>CSS: bringing<br/><span>pages to life.</span></h2><p class="section-lead">CSS stands for Cascading Style Sheets. It controls how HTML content looks, including colour, typography, spacing, borders, positioning and responsive layouts. Keeping structure in HTML and presentation in CSS makes a site easier to maintain.</p></div><div class="topic-visual standalone-visual"><img src="assets/images/css-illustration.svg" alt="Css development illustration"><div><span class="visual-kicker">VISUAL GUIDE</span><strong>Css</strong><p>Explore the concepts, examples and practical demonstration below.</p></div></div>
+<div class="two-columns">
+<article class="info-card"><span class="card-kicker">HOW CSS WORKS</span><h3>Rules, selectors and declarations</h3><p>A CSS rule contains a selector and a declaration block. The selector chooses the HTML elements to style. Each declaration contains a property and a value.</p><pre class="code-block"><code>.welcome {
+  color: #65d9f2;
+  font-size: 24px;
+  margin-bottom: 16px;
+}</code></pre><p>This rule selects every element with the class <code>welcome</code> and applies the listed styles.</p></article>
+<article class="info-card"><span class="card-kicker">WAYS TO APPLY CSS</span><h3>Inline, internal and external</h3><ul><li><b>Inline:</b> a style attribute on an individual element. Useful for a quick test, but difficult to maintain at scale.</li><li><b>Internal:</b> rules inside a <code>style</code> element in the document head.</li><li><b>External:</b> a separate <code>.css</code> file linked to the page. This is often best for reusable site-wide styling.</li></ul></article>
+</div>
+<div class="three-columns">
+<article class="info-card"><span class="card-kicker">01 / SELECTORS</span><h3>Targeting elements</h3><p>Element selectors target tag names, class selectors begin with a dot, and ID selectors begin with a hash. Descendant, child and pseudo-class selectors can target more specific states and relationships.</p><pre class="code-block"><code>p { line-height: 1.6; }
+.card { padding: 1rem; }
+#main-title { color: blue; }
+a:hover { text-decoration: underline; }</code></pre></article>
+<article class="info-card"><span class="card-kicker">02 / BOX MODEL</span><h3>Understanding space</h3><p>Every element is represented by a box. The content is surrounded by padding, a border and margin. The <code>box-sizing: border-box</code> rule makes declared dimensions include padding and border.</p><div class="box-model"><div class="bm-margin"><span>margin</span><div class="bm-border"><span>border</span><div class="bm-padding"><span>padding</span><div class="bm-content">content</div></div></div></div></div></article>
+<article class="info-card"><span class="card-kicker">03 / MODERN LAYOUT</span><h3>Flexbox and Grid</h3><p>Flexbox is useful for arranging items along one main axis, such as a row or column. CSS Grid is designed for two-dimensional layouts with rows and columns. Both can adapt to different screen sizes.</p><pre class="code-block"><code>.row {
+  display: flex;
+  gap: 1rem;
+}
+.gallery {
+  display: grid;
+  grid-template-columns:
+    repeat(3, 1fr);
+}</code></pre></article>
+</div>
+<div class="detail-grid">
+<div><h3>Responsive design</h3><p class="muted-copy">Responsive design helps a page work across phones, tablets and desktop screens. Flexible widths, fluid images, Flexbox, Grid and media queries are common techniques.</p><pre class="code-block"><code>.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}</code></pre></div>
+<div class="side-note"><h3>The cascade and specificity</h3><p>When multiple CSS rules apply to the same element, the browser resolves them using origin, importance, specificity and source order. IDs are generally more specific than classes, while classes are more specific than element selectors.</p><p>Good CSS practice includes using consistent naming, grouping related rules, avoiding unnecessary duplication, checking contrast, and testing layouts at different viewport widths.</p></div>
+</div>
+<div class="demo-panel">
+<div class="demo-heading"><div><span class="card-kicker">PRACTICAL DEMONSTRATION 03</span><h3>Experiment with CSS properties</h3></div><span class="demo-label">STYLE PLAYGROUND</span></div>
+<p class="muted-copy">Use the controls to change the preview card. The values are applied through JavaScript to demonstrate how CSS properties affect presentation.</p>
+<div class="css-playground"><div class="css-controls"><label for="css-colour">Text colour</label><select id="css-colour"><option value="#eaf0ff">Soft white</option><option value="#55dff4">Cyan</option><option value="#b69aff">Lavender</option><option value="#8ce3b5">Mint</option></select><label for="css-radius">Corner radius <output id="radius-value">18px</output></label><input id="css-radius" max="40" min="0" type="range" value="18"/><label for="css-size">Text size <output id="size-value">18px</output></label><input id="css-size" max="30" min="14" type="range" value="18"/></div><div class="css-preview-area"><div class="css-preview-card" id="css-preview-card"><span>CSS PREVIEW</span><h3>Style is part of the experience.</h3><p>Change the controls to see CSS properties update this card.</p></div></div></div>
+</div>
+<div class="conclusion"><b>Section summary</b><p>CSS separates presentation from structure. Selectors, the box model, the cascade, Flexbox, Grid and media queries are important tools for building consistent and responsive layouts.</p></div>
+</div>
+</section></main><footer class="site-footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-mark">S<span>.</span></span><span>SHISHIR<span class="brand-muted">GC</span></span></a><p>Designed with curiosity. Built with code.</p><a href="#top" class="back-top">BACK TO TOP ↑</a><span class="copyright">© <span id="current-year"></span> All rights reserved by Shishir GC.</span></div></footer></body></html>

@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Shishir GC — learning web development through practical examples in full-stack development, HTML, CSS, Bootstrap and JavaScript."><meta name="theme-color" content="#080b16"><title>JavaScript | Shishir GC</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/css/style.css"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script><script src="assets/js/main.js" defer></script></head><body id="top"><header class="site-header"><nav class="nav-wrap" aria-label="Main navigation">
+<a class="brand" href="index.html"><span class="brand-mark">S<span>.</span></span><span>SHISHIR<span class="brand-muted">GC</span></span></a>
+<button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-menu"><span></span><span></span><span></span></button>
+<div class="nav-links" id="primary-menu">
+<a class="nav-link" href="index.html">Home</a><a class="nav-link" href="index.html#fullstack">Full Stack</a><a class="nav-link" href="index.html#html">HTML</a><a class="nav-link" href="index.html#css">CSS</a><a class="nav-link" href="index.html#bootstrap">Bootstrap</a><a class="nav-link" href="index.html#javascript">JavaScript</a>
+<a class="nav-cta" href="index.html#feedback">Give Feedback <span>↗</span></a></div></nav></header><main><section class="topic-section" id="javascript">
+<div class="section-shell">
+<div class="section-heading"><p class="eyebrow">05 / INTERACTION AND BEHAVIOUR</p><h2>JavaScript: make<br/><span>websites interactive.</span></h2><p class="section-lead">JavaScript is a programming language used to add behaviour to web pages. It can respond to user events, update page content, validate forms, communicate with APIs and also run outside the browser in environments such as Node.js.</p></div><div class="topic-visual standalone-visual"><img src="assets/images/javascript-illustration.svg" alt="Javascript development illustration"><div><span class="visual-kicker">VISUAL GUIDE</span><strong>Javascript</strong><p>Explore the concepts, examples and practical demonstration below.</p></div></div>
+<div class="history-row js-history"><div><span class="history-date">1995</span><b>First introduced</b><p>Brendan Eich created JavaScript at Netscape. It was designed to make web pages more dynamic.</p></div><div><span class="history-date">1997–2009</span><b>ECMAScript standard</b><p>The language was standardised as ECMAScript and continued to gain features and consistency.</p></div><div><span class="history-date">2015 onward</span><b>Modern JavaScript</b><p>ES2015 introduced major features such as let, const, arrow functions, classes, modules and promises.</p></div></div>
+<div class="three-columns">
+<article class="info-card"><span class="card-kicker">01 / VARIABLES AND TYPES</span><h3>Storing information</h3><p>Variables hold values that a program can use. <code>let</code> declares a block-scoped variable that can be reassigned, while <code>const</code> declares a binding that cannot be reassigned. JavaScript supports strings, numbers, booleans, undefined, null, objects and arrays.</p><pre class="code-block"><code>const learner = "Shishir";
+let completedTopics = 2;
+const isLearning = true;</code></pre></article>
+<article class="info-card"><span class="card-kicker">02 / CONDITIONS AND LOOPS</span><h3>Controlling program flow</h3><p>Conditional statements choose which code runs. Loops repeat code while a condition is true or for each item in a collection.</p><pre class="code-block"><code>if (completedTopics &gt;= 5) {
+  console.log("All topics done");
+} else {
+  console.log("Keep practising");
+}</code></pre></article>
+<article class="info-card"><span class="card-kicker">03 / FUNCTIONS</span><h3>Reusable instructions</h3><p>Functions group instructions into reusable units. They can accept parameters and return a result. Arrow functions provide a concise syntax often used for callbacks.</p><pre class="code-block"><code>function greet(name) {
+  return `Hello, ${name}!`;
+}
+const add = (a, b) =&gt; a + b;</code></pre></article>
+</div>
+<div class="two-columns">
+<article class="info-card"><span class="card-kicker">THE BROWSER</span><h3>DOM and events</h3><p>The Document Object Model (DOM) represents the HTML page as a tree of objects. JavaScript can select elements with methods such as <code>getElementById</code> and <code>querySelector</code>, then update text, attributes, styles or classes.</p><p>Events include clicks, keyboard input and form submissions. <code>addEventListener()</code> attaches a function that runs when a selected event occurs.</p><pre class="code-block"><code>const button = document.querySelector("button");
+button.addEventListener("click", () =&gt; {
+  document.querySelector("#message").textContent =
+    "The button was clicked!";
+});</code></pre></article>
+<article class="info-card"><span class="card-kicker">ASYNCHRONOUS WORK</span><h3>Promises, Fetch and async/await</h3><p>Some operations take time, such as requesting information from a server. Asynchronous JavaScript lets the browser continue responding while waiting for these operations.</p><p>A Promise represents a result that may be available later. The Fetch API returns a Promise, and <code>async</code>/<code>await</code> provides a readable way to work with asynchronous operations. A <code>try</code>/<code>catch</code> block can handle errors.</p><pre class="code-block"><code>async function loadData() {
+  try {
+    const response = await fetch("/api/items");
+    if (!response.ok) throw new Error("Request failed");
+    return await response.json();
+  } catch (error) {
+    console.error(error);
+  }
+}</code></pre></article>
+</div>
+<div class="demo-panel">
+<div class="demo-heading"><div><span class="card-kicker">PRACTICAL DEMONSTRATION 05</span><h3>Interactive task list</h3></div><span class="demo-label">DOM + EVENTS</span></div>
+<p class="muted-copy">Add a learning task, mark it complete, or remove it. JavaScript listens for form submission and button clicks, then updates the DOM to reflect the task list.</p>
+<form class="todo-form" id="todo-form"><label class="visually-hidden" for="todo-input">New task</label><input id="todo-input" maxlength="70" placeholder="Add a learning task..." required="" type="text"/><button class="button button-primary" type="submit">Add task <span>＋</span></button></form>
+<ul class="todo-list" id="todo-list"><li class="todo-item"><label><input type="checkbox"/><span>Practise HTML semantic elements</span></label><button aria-label="Remove task" class="remove-task" type="button">×</button></li><li class="todo-item"><label><input type="checkbox"/><span>Experiment with CSS Grid</span></label><button aria-label="Remove task" class="remove-task" type="button">×</button></li></ul>
+<p aria-live="polite" class="todo-count" id="todo-count">2 tasks remaining</p>
+</div>
+<div class="conclusion"><b>Section summary</b><p>JavaScript adds logic and interaction to web applications. Variables, data types, conditions, loops, functions, DOM manipulation, events and asynchronous programming are core concepts used to build dynamic experiences.</p></div>
+</div>
+</section></main><footer class="site-footer"><div class="footer-inner"><a class="brand" href="index.html"><span class="brand-mark">S<span>.</span></span><span>SHISHIR<span class="brand-muted">GC</span></span></a><p>Designed with curiosity. Built with code.</p><a href="#top" class="back-top">BACK TO TOP ↑</a><span class="copyright">© <span id="current-year"></span> All rights reserved by Shishir GC.</span></div></footer></body></html>
